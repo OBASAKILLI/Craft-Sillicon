@@ -1,0 +1,115 @@
+﻿@using MudBlazor
+@inherits LayoutComponentBase
+
+<PageTitle>Craft Silicon</PageTitle>
+
+<main>
+    <MudThemeProvider />
+    <MudDialogProvider />
+    <MudSnackbarProvider />
+
+    @* Global MudBlazor providers for theming, dialogs and snackbars *@
+    <MudDialogProvider FullWidth="true"
+                       MaxWidth="MaxWidth.ExtraSmall"
+                       CloseButton="true"
+                       DisableBackdropClick="true"
+                       NoHeader="true"
+                       Position="DialogPosition.Center"
+                       CloseOnEscapeKey="true" />
+
+    @* Shell layout: app bar at the top, mini drawer on the left, content on the right *@
+    <MudLayout>
+        <MudAppBar Elevation="4" Color="Color.Default" Dense="true" Class="app-main-bar">
+            <MudItem>
+                <MudAvatar Class="mr-2" Color="Color.Secondary" Size="Size.Medium">CS</MudAvatar>
+            </MudItem>
+            <MudText Typo="Typo.h6">Craft Silicon  </MudText>
+            <MudSpacer />
+            <div class="app-window-controls">
+                <button type="button" @onclick="OnMinimizeApp">&#95;</button>
+                <button type="button" @onclick="OnMaximizeApp">&#9633;</button>
+                <button type="button" @onclick="OnCloseApp">&#10005;</button>
+            </div>
+        </MudAppBar>
+
+        <MudDrawer Anchor="Anchor.Start" Variant="DrawerVariant.Mini" Open="true" Elevation="1">
+            <MudNavMenu>
+                <MudNavLink Href="/" Icon="@Icons.Material.Filled.Dashboard">Dashboard</MudNavLink>
+                <MudNavLink Href="#" Icon="@Icons.Material.Filled.Person">Menu 1</MudNavLink>
+                <MudNavLink Href="#" Icon="@Icons.Material.Filled.Assessment">Menu 2</MudNavLink>
+                <MudNavLink Href="#" Icon="@Icons.Material.Filled.Settings">Menu 3</MudNavLink>
+            </MudNavMenu>
+        </MudDrawer>
+
+        <MudMainContent Class="pt-4 px-0">
+            <CascadingValue Value="this">
+                @if (!isClosed && !isMinimized)
+                {
+                    <body style="background-color:white;font-size:small;margin-top:15px">
+                        @Body
+                    </body>
+                }
+            </CascadingValue>
+        </MudMainContent>
+    </MudLayout>
+
+</main>
+
+
+
+@code {
+    bool open = true;
+    private bool isMinimized;
+    private bool isClosed;
+    DrawerClipMode clipMode = DrawerClipMode.Never;
+
+    void ToggleDrawer()
+    {
+        open = !open;
+    }
+
+    private void OnMinimizeApp()
+    {
+        isMinimized = true;
+        isClosed = false;
+    }
+
+    private void OnMaximizeApp()
+    {
+        isMinimized = false;
+        isClosed = false;
+    }
+
+    private void OnCloseApp()
+    {
+        isClosed = true;
+    }
+}
+
+<MudOverlay @bind-Visible="visible" LightBackground="true" AutoClose="false" ZIndex="9999">
+
+    <MudCard Elevation="0">
+        <MudCardActions>
+            <MudProgressCircular Color="Color.Warning" Indeterminate="true" />
+            <MudText Typo="Typo.h6" Color="Color.Warning" Style="margin-left:24px">Loading...</MudText>
+        </MudCardActions>
+    </MudCard>
+</MudOverlay>
+
+    @code {
+    private bool visible;
+
+    public void OpenLoading()
+    {
+        visible = true;
+        StateHasChanged();
+    }
+    public void CloseLoading()
+    {
+        visible = false;
+        StateHasChanged();
+    }
+    }
+
+
+

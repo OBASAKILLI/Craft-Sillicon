@@ -1,0 +1,21 @@
+@using MudBlazor
+@inject MudDialogInstance MudDialog
+
+@code {
+    [Parameter]
+    public string Title { get; set; } = "Information";
+
+    [Parameter]
+    public string Message { get; set; } = "No records found.";
+}
+
+<MudDialog>
+    <DialogContent>
+        <MudAlert Severity="Severity.Info" Elevation="0">
+            @Message
+        </MudAlert>
+    </DialogContent>
+    <DialogActions>
+        <MudButton Color="Color.Primary" OnClick="@(()=> MudDialog.Close())">OK</MudButton>
+    </DialogActions>
+</MudDialog>

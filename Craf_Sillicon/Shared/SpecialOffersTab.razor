@@ -1,0 +1,138 @@
+@using Craf_Sillicon.Models
+@using Microsoft.AspNetCore.Components
+@using MudBlazor
+@inject ISnackbar Snackbar
+
+@* Opt-in flags and behind-the-scenes audit data for special offers *@
+<EditForm EditContext="_editContext">
+    <DataAnnotationsValidator />
+
+    <div class="tab-card">
+        <div class="tab-layout">
+            <div>
+                <div class="section">
+                    <div class="section-header">Special Offers</div>
+                    <div class="section-body">
+                        <div class="checkbox-row">
+                            <label><input type="checkbox" @bind="Model.CanSendGreetings" /> Can Send Greetings</label>
+                        </div>
+                        <div class="checkbox-row">
+                            <label><input type="checkbox" @bind="Model.CanSendAssociateSpecialOffer" /> Can Send Associate Special Offer</label>
+                        </div>
+                        <div class="checkbox-row">
+                            <label><input type="checkbox" @bind="Model.CanSendOurSpecialOffers" /> Can Send Our Special Offers</label>
+                        </div>
+                        <div class="checkbox-row">
+                            <label><input type="checkbox" @bind="Model.StatementOnline" /> Statement Online</label>
+                        </div>
+                        <div class="checkbox-row">
+                            <label><input type="checkbox" @bind="Model.MobileAlert" /> Mobile Alert</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section behind">
+                    <div class="section-header">Behind The Scene</div>
+                    <div class="section-body behind-grid">
+                        <div class="field">
+                            <label>Status</label>
+                            <input @bind="Model.BehindTheScene.Status" />
+                        </div>
+                        <div class="field">
+                            <label>Open Date</label>
+                            <input @bind="Model.BehindTheScene.OpenDate" />
+                        </div>
+                        <div class="field">
+                            <label>Closed Date</label>
+                            <input @bind="Model.BehindTheScene.ClosedDate" />
+                        </div>
+                        <div class="field">
+                            <label>Created By</label>
+                            <input @bind="Model.BehindTheScene.CreatedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Created On</label>
+                            <input @bind="Model.BehindTheScene.CreatedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Modified By</label>
+                            <input @bind="Model.BehindTheScene.ModifiedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Modified On</label>
+                            <input @bind="Model.BehindTheScene.ModifiedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised By</label>
+                            <input @bind="Model.BehindTheScene.SupervisedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised On</label>
+                            <input @bind="Model.BehindTheScene.SupervisedOn" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-main-right">
+                <div class="nav-buttons">
+                    @if (ShowPrevious)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ChevronLeft" OnClick="OnPreviousTab" FullWidth="true" Size="Size.Small">
+                            Previous
+                        </MudButton>
+                    }
+                    @if (ShowNext)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="OnNextTab" FullWidth="true" Size="Size.Small">
+                            Next
+                        </MudButton>
+                    }
+                </div>
+                <div class="action-buttons">
+                    <button type="button" @onclick="OnViewClicked">View</button>
+                    <button type="submit" @onclick="OnAddClicked">Add</button>
+                    <button type="button" disabled>Edit</button>
+                    <button type="button" disabled>Close</button>
+                    <button type="button" disabled>Save</button>
+                    <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="OnCancelClicked" Class="cancel-button">Cancel</MudButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback OnPreviousTab { get; set; }
+    [Parameter] public EventCallback OnNextTab { get; set; }
+    [Parameter] public bool ShowPrevious { get; set; } = true;
+    [Parameter] public bool ShowNext { get; set; } = true;
+
+    // Backing model for offer flags and audit fields
+    private SpecialOffersModel Model = new();
+    private EditContext? _editContext;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(Model);
+    }
+
+    private async Task OnAddClicked(MouseEventArgs args)
+    {
+        if (_editContext is null) return;
+        _editContext.Validate();
+        Snackbar.Add("Special offers updated. Records will be saved once backend is implemented.", Severity.Success);
+    }
+
+    private void OnCancelClicked(MouseEventArgs args)
+    {
+        Model = new SpecialOffersModel();
+        _editContext = new EditContext(Model);
+        StateHasChanged();
+    }
+
+    private void OnViewClicked()
+    {
+        Snackbar.Add("No special offer records found yet.", Severity.Info);
+    }
+}

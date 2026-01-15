@@ -1,0 +1,214 @@
+﻿@page "/"
+
+
+
+<div class="client-screen">
+
+        <div class="app-body">
+    @* Top header with identity and segmentation fields *@
+    <div class="client-header">
+        <div class="header-columns">
+            <div class="header-col-left">
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Client ID</label>
+                        <div class="search-field">
+                            <input type="text" placeholder="Enter Client ID" @bind="ClientId" class="@(ClientIdInvalid ? "invalid" : string.Empty)" />
+                            <button type="button" class="search-icon-btn" @onclick="OnClientIdSearch">🔍</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label>Application ID</label>
+                        <div class="search-field">
+                            <input type="text" placeholder="Enter Application ID" @bind="ApplicationId" class="@(ApplicationIdInvalid ? "invalid" : string.Empty)" />
+                            <button type="button" class="search-icon-btn" @onclick="OnApplicationIdSearch">🔍</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Client Name</label>
+                        <input type="text" placeholder="Enter Client Name" />
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label>Base ID</label>
+                        <div class="search-field">
+                            <input type="text" placeholder="Enter Base ID" @bind="BaseId" class="@(BaseIdInvalid ? "invalid" : string.Empty)" />
+                            <button type="button" class="search-icon-btn" @onclick="OnBaseIdSearch">🔍</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-col-right">
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Client Type</label>
+                        <select>
+                            <option value="">--Select--</option>
+                            <option>Enterprises</option>
+                            <option>SME</option>
+                            <option>Individual</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Segment Type</label>
+                        <select>
+                            <option value="">--Select--</option>
+                            <option>Corporate</option>
+                            <option>Retail</option>
+                            <option>Private Banking</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Client Classification</label>
+                        <input type="text" placeholder="Enter Client Classification" />
+                    </div>
+                </div>
+
+                <div class="field-row">
+                    <div class="field wide">
+                        <label class="required">Sub-Segment Type</label>
+                        <select>
+                            <option value="">--Select--</option>
+                            <option>Public Limited Company</option>
+                            <option>Private Limited Company</option>
+                            <option>Partnership</option>
+                            <option>Sole Proprietor</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @* Main tabbed workspace for the client record *@
+    <div class="client-main">
+        <div class="client-main-left">
+            <div class="tabs">
+                <button class="tab @(activeTab=="Corporate" ? "active" : "")"
+                        @onclick="@(()=>SetTab("Corporate"))">
+                    Corporate
+                </button>
+                <button class="tab @(activeTab=="Address" ? "active" : "")"
+                        @onclick="@(()=>SetTab("Address"))">
+                    Address
+                </button>
+                <button class="tab @(activeTab=="SpecialOffers" ? "active" : "")"
+                        @onclick="@(()=>SetTab("SpecialOffers"))">
+                    SpecialOffers
+                </button>
+                <button class="tab @(activeTab=="Directors" ? "active" : "")"
+                        @onclick="@(()=>SetTab("Directors"))">
+                    Directors' Details
+                </button>
+            </div>
+
+            <!-- Tab content now uses separate components -->
+            <div class="tab-content">
+                @switch (activeTab)
+                {
+                    case "Corporate":
+                        <CorporateTab OnPreviousTab="GoToPreviousTab" OnNextTab="GoToNextTab" ShowPrevious="false" ShowNext="true" />
+                        break;
+                    case "Address":
+                        <AddressTab OnPreviousTab="GoToPreviousTab" OnNextTab="GoToNextTab" ShowPrevious="true" ShowNext="true" />
+                        break;
+                    case "SpecialOffers":
+                        <SpecialOffersTab OnPreviousTab="GoToPreviousTab" OnNextTab="GoToNextTab" ShowPrevious="true" ShowNext="true" />
+                        break;
+                    case "Directors":
+                        <DirectorsTab OnPreviousTab="GoToPreviousTab" OnNextTab="GoToNextTab" ShowPrevious="true" ShowNext="false" />
+                        break;
+                }
+            </div>
+
+        </div>
+
+    </div>
+        </div>
+</div>
+
+@code {
+    private string activeTab = "Corporate";
+
+    private string ClientId { get; set; } = string.Empty;
+    private string ApplicationId { get; set; } = string.Empty;
+    private string BaseId { get; set; } = string.Empty;
+
+    private bool ClientIdInvalid;
+    private bool ApplicationIdInvalid;
+    private bool BaseIdInvalid;
+
+    private void SetTab(string name)
+    {
+        activeTab = name;
+    }
+
+    // tab navigation from the buttons in each tab
+    private void GoToPreviousTab()
+    {
+        activeTab = activeTab switch
+        {
+            "Corporate" => "Directors",
+            "Address" => "Corporate",
+            "SpecialOffers" => "Address",
+            "Directors" => "SpecialOffers",
+            _ => activeTab
+        };
+    }
+
+    private void GoToNextTab()
+    {
+        activeTab = activeTab switch
+        {
+            "Corporate" => "Address",
+            "Address" => "SpecialOffers",
+            "SpecialOffers" => "Directors",
+            "Directors" => "Corporate",
+            _ => activeTab
+        };
+    }
+
+    //  search handlers to prevent empty lookups
+    private void OnClientIdSearch()
+    {
+        ClientIdInvalid = string.IsNullOrWhiteSpace(ClientId);
+        if (ClientIdInvalid)
+        {
+            return;
+        }
+    }
+
+    private void OnApplicationIdSearch()
+    {
+        ApplicationIdInvalid = string.IsNullOrWhiteSpace(ApplicationId);
+        if (ApplicationIdInvalid)
+        {
+            return;
+        }
+    }
+
+    private void OnBaseIdSearch()
+    {
+        BaseIdInvalid = string.IsNullOrWhiteSpace(BaseId);
+        if (BaseIdInvalid)
+        {
+            return;
+        }
+    }
+
+}

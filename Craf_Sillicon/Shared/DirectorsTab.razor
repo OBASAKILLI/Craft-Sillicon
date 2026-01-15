@@ -1,0 +1,152 @@
+@using Craf_Sillicon.Models
+@using Microsoft.AspNetCore.Components
+@using MudBlazor
+@inject ISnackbar Snackbar
+
+@* Directors tab: maintains a simple in-memory list of directors for the client *@
+<EditForm Model="@this">
+    <DataAnnotationsValidator />
+
+    <div class="tab-card">
+        <div class="tab-layout">
+            <div>
+                <div class="section">
+                    <div class="section-header">Personal Details</div>
+                    <div class="section-body">
+                        <table class="details-table">
+                            <thead>
+                                <tr>
+                                    <th style="background-color:gray">Client Name</th>
+                                    <th style="background-color:gray">Relation</th>
+                                    <th style="background-color:gray">Share (%)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @if (Directors.Count == 0)
+                                {
+                                    <tr>
+                                        <td colspan="3" class="no-records">No directors added.</td>
+                                    </tr>
+                                }
+                                else
+                                {
+                                    @foreach (var director in Directors)
+                                    {
+                                        <tr>
+                                            <td>
+                                                <input placeholder="Client Name" @bind="director.ClientName" />
+                                            </td>
+                                            <td>
+                                                <input placeholder="Relation" @bind="director.Relation" />
+                                            </td>
+                                            <td>
+                                                <input placeholder="Share %" @bind="director.SharePercentage" />
+                                            </td>
+                                        </tr>
+                                    }
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="section behind">
+                    <div class="section-header">Behind The Scene</div>
+                    <div class="section-body behind-grid">
+                        <div class="field">
+                            <label>Status</label>
+                            <input @bind="BehindTheScene.Status" />
+                        </div>
+                        <div class="field">
+                            <label>Open Date</label>
+                            <input @bind="BehindTheScene.OpenDate" />
+                        </div>
+                        <div class="field">
+                            <label>Closed Date</label>
+                            <input @bind="BehindTheScene.ClosedDate" />
+                        </div>
+                        <div class="field">
+                            <label>Created By</label>
+                            <input @bind="BehindTheScene.CreatedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Created On</label>
+                            <input @bind="BehindTheScene.CreatedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Modified By</label>
+                            <input @bind="BehindTheScene.ModifiedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Modified On</label>
+                            <input @bind="BehindTheScene.ModifiedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised By</label>
+                            <input @bind="BehindTheScene.SupervisedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised On</label>
+                            <input @bind="BehindTheScene.SupervisedOn" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-main-right">
+                <div class="nav-buttons">
+                    @if (ShowPrevious)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ChevronLeft" OnClick="OnPreviousTab" FullWidth="true" Size="Size.Small">
+                            Previous
+                        </MudButton>
+                    }
+                    @if (ShowNext)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="OnNextTab" FullWidth="true" Size="Size.Small">
+                            Next
+                        </MudButton>
+                    }
+                </div>
+                <div class="action-buttons">
+                    <button type="button" @onclick="OnViewClicked">View</button>
+                    <button type="submit" @onclick="OnAddClicked">Add</button>
+                    <button type="button" disabled>Edit</button>
+                    <button type="button" disabled>Close</button>
+                    <button type="button" disabled>Save</button>
+                    <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="OnCancelClicked" Class="cancel-button">Cancel</MudButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback OnPreviousTab { get; set; }
+    [Parameter] public EventCallback OnNextTab { get; set; }
+    [Parameter] public bool ShowPrevious { get; set; } = true;
+    [Parameter] public bool ShowNext { get; set; } = true;
+
+    // In-memory list of directors for the current editing session
+    private List<DirectorsModel> Directors { get; set; } = new();
+    private BehindTheSceneModel BehindTheScene { get; set; } = new();
+
+    private async Task OnAddClicked(MouseEventArgs args)
+    {
+        Directors.Add(new DirectorsModel());
+        StateHasChanged();
+        Snackbar.Add("Director added to the list. Records will be saved once backend is implemented.", Severity.Success);
+    }
+
+    private void OnCancelClicked(MouseEventArgs args)
+    {
+        Directors.Clear();
+        BehindTheScene = new BehindTheSceneModel();
+        StateHasChanged();
+    }
+
+    private void OnViewClicked()
+    {
+        Snackbar.Add("No director records found yet.", Severity.Info);
+    }
+}

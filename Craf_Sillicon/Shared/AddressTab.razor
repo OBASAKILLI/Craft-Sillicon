@@ -1,0 +1,244 @@
+@using Craf_Sillicon.Models
+@using System.Linq.Expressions
+@using Microsoft.AspNetCore.Components
+@using MudBlazor
+@inject ISnackbar Snackbar
+
+@* Address and contact details tab *@
+<EditForm EditContext="_editContext">
+    <DataAnnotationsValidator />
+
+    <div class="tab-card">
+        <div class="tab-layout">
+            <div>
+                <div class="section">
+                    <div class="section-header">Mailing Address</div>
+                    <div class="section-body two-column">
+                        <div class="field full">
+                            <label class="required">Residential Address</label>
+                            <input placeholder="Enter Residential Address" @bind="Model.ResidentialAddress" class="@(IsInvalid(() => Model.ResidentialAddress) ? "invalid" : string.Empty)" />
+                        </div>
+                        <div class="field full">
+                            <label class="required">Business Address</label>
+                            <input placeholder="Enter Business Address" @bind="Model.BusinessAddress" class="@(IsInvalid(() => Model.BusinessAddress) ? "invalid" : string.Empty)" />
+                        </div>
+
+                        <div class="field full">
+                            <label class="required">Office Address</label>
+                            <input placeholder="Enter Office Address" @bind="Model.OfficeAddress" class="@(IsInvalid(() => Model.OfficeAddress) ? "invalid" : string.Empty)" />
+                        </div>
+
+                        <div class="field full">
+                            <label class="required">Mailing Address</label>
+                            <input placeholder="Enter Mailing Address" @bind="Model.MailingAddress" class="@(IsInvalid(() => Model.MailingAddress) ? "invalid" : string.Empty)" />
+                        </div>
+
+                        <div class="field full">
+                            <label class="required">Home Country Address</label>
+                            <input placeholder="Enter Home Country Address" @bind="Model.HomeCountryAddress" class="@(IsInvalid(() => Model.HomeCountryAddress) ? "invalid" : string.Empty)" />
+                        </div>
+
+                        <div class="field">
+                            <label>Address 2</label>
+                            <input placeholder="Apartment, suite, etc." @bind="Model.Address2" />
+                        </div>
+                        <div class="field">
+                            <label>Street</label>
+                            <input placeholder="Street" @bind="Model.Street" />
+                        </div>
+
+                        <div class="field">
+                            <label>Region (Text)</label>
+                            <input placeholder="Region" @bind="Model.RegionText" />
+                        </div>
+                        <div class="field">
+                            <label>Zip Code</label>
+                            <input placeholder="Zip / Postal Code" @bind="Model.ZipCode" />
+                        </div>
+
+                        <div class="field">
+                            <label class="required">Country</label>
+                            <select @bind="Model.Country" class="@(IsInvalid(() => Model.Country) ? "invalid" : string.Empty)">
+                                <option value="">--Select--</option>
+                                <option>Tanzania</option>
+                                <option>Kenya</option>
+                                <option>Uganda</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="required">Region</label>
+                            <select @bind="Model.Region" class="@(IsInvalid(() => Model.Region) ? "invalid" : string.Empty)">
+                                <option value="">--Select--</option>
+                                <option>Dar es Salaam</option>
+                                <option>Arusha</option>
+                                <option>Mwanza</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label class="required">Ward</label>
+                            <select @bind="Model.Ward" class="@(IsInvalid(() => Model.Ward) ? "invalid" : string.Empty)">
+                                <option value="">--Select--</option>
+                                <option>Ward 1</option>
+                                <option>Ward 2</option>
+                            </select>
+                        </div>
+                        <div class="field">
+                            <label class="required">District</label>
+                            <select @bind="Model.District" class="@(IsInvalid(() => Model.District) ? "invalid" : string.Empty)">
+                                <option value="">--Select--</option>
+                                <option>Ilala</option>
+                                <option>Kinondoni</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label class="required">Phone (Work)</label>
+                            <input placeholder="Work phone" @bind="Model.PhoneWork" class="@(IsInvalid(() => Model.PhoneWork) ? "invalid" : string.Empty)" />
+                        </div>
+                        <div class="field">
+                            <label>Phone (Home)</label>
+                            <input placeholder="Home phone" @bind="Model.PhoneHome" />
+                        </div>
+
+                        <div class="field">
+                            <label class="required">Fax No</label>
+                            <input placeholder="Fax number" @bind="Model.FaxNo" class="@(IsInvalid(() => Model.FaxNo) ? "invalid" : string.Empty)" />
+                        </div>
+                        <div class="field">
+                            <label class="required">Mobile</label>
+                            <input placeholder="Mobile number" @bind="Model.Mobile" class="@(IsInvalid(() => Model.Mobile) ? "invalid" : string.Empty)" />
+                        </div>
+
+                        <div class="field">
+                            <label>Land Mark</label>
+                            <input placeholder="Nearest landmark" @bind="Model.LandMark" />
+                        </div>
+                        <div class="field">
+                            <label class="required">Email Id</label>
+                            <input placeholder="name@example.com" @bind="Model.EmailId" class="@(IsInvalid(() => Model.EmailId) ? "invalid" : string.Empty)" />
+                        </div>
+                    </div>
+                </div>
+
+                <div class="section behind">
+                    <div class="section-header">Behind The Scene</div>
+                    <div class="section-body behind-grid">
+                        <div class="field">
+                            <label>Status</label>
+                            <input @bind="Model.BehindTheScene.Status" />
+                        </div>
+                        <div class="field">
+                            <label>Open Date</label>
+                            <input @bind="Model.BehindTheScene.OpenDate" />
+                        </div>
+                        <div class="field">
+                            <label>Closed Date</label>
+                            <input @bind="Model.BehindTheScene.ClosedDate" />
+                        </div>
+                        <div class="field">
+                            <label>Created By</label>
+                            <input @bind="Model.BehindTheScene.CreatedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Created On</label>
+                            <input @bind="Model.BehindTheScene.CreatedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Modified By</label>
+                            <input @bind="Model.BehindTheScene.ModifiedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Modified On</label>
+                            <input @bind="Model.BehindTheScene.ModifiedOn" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised By</label>
+                            <input @bind="Model.BehindTheScene.SupervisedBy" />
+                        </div>
+                        <div class="field">
+                            <label>Supervised On</label>
+                            <input @bind="Model.BehindTheScene.SupervisedOn" />
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="client-main-right">
+                <div class="nav-buttons">
+                    @if (ShowPrevious)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ChevronLeft" OnClick="OnPreviousTab" FullWidth="true" Size="Size.Small">
+                            Previous
+                        </MudButton>
+                    }
+                    @if (ShowNext)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="OnNextTab" FullWidth="true" Size="Size.Small">
+                            Next
+                        </MudButton>
+                    }
+                </div>
+                <div class="action-buttons">
+                    <button type="button" @onclick="OnViewClicked">View</button>
+                    <button type="submit" @onclick="OnAddClicked">Add</button>
+                    <button type="button" disabled>Edit</button>
+                    <button type="button" disabled>Close</button>
+                    <button type="button" disabled>Save</button>
+                    <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="OnCancelClicked" Class="cancel-button">Cancel</MudButton>
+                </div>
+            </div>
+        </div>
+    </div>
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback OnPreviousTab { get; set; }
+    [Parameter] public EventCallback OnNextTab { get; set; }
+    [Parameter] public bool ShowPrevious { get; set; } = true;
+    [Parameter] public bool ShowNext { get; set; } = true;
+
+    // Backing model and validation context for address information
+    private AddressModel Model = new();
+    private EditContext? _editContext;
+    private bool _submitted;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(Model);
+        _editContext.OnValidationStateChanged += (_, __) => StateHasChanged();
+    }
+
+    // Validate required address fields when Add button is clicked
+    private async Task OnAddClicked(MouseEventArgs args)
+    {
+        if (_editContext is null) return;
+        _submitted = true;
+        var valid = _editContext.Validate();
+        if (valid)
+        {
+            Snackbar.Add("Address details validated. Records will be saved once backend is implemented.", Severity.Success);
+        }
+    }
+
+    private bool IsInvalid(Expression<Func<object?>> accessor)
+    {
+        if (_editContext is null) return false;
+        var field = FieldIdentifier.Create(accessor);
+        return _editContext.GetValidationMessages(field).Any();
+    }
+
+    private void OnCancelClicked(MouseEventArgs args)
+    {
+        Model = new AddressModel();
+        _editContext = new EditContext(Model);
+        _editContext.OnValidationStateChanged += (_, __) => StateHasChanged();
+        _submitted = false;
+        StateHasChanged();
+    }
+
+    private void OnViewClicked()
+    {
+        Snackbar.Add("No address records found yet.", Severity.Info);
+    }
+}

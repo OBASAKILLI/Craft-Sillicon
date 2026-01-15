@@ -1,0 +1,250 @@
+@using Craf_Sillicon.Models
+@using System.Linq.Expressions
+@using Microsoft.AspNetCore.Components
+@using MudBlazor
+@inject ISnackbar Snackbar
+
+@* Corporate details tab: main company profile and behind-the-scenes metadata *@
+<EditForm EditContext="_editContext">
+    <DataAnnotationsValidator />
+
+    <div class="tab-card">
+        <div class="tab-layout">
+           
+                <div class="section">
+                <div class="section-header">Corporate Details</div>
+                <div class="section-body two-column">
+            <div class="field">
+                <label class="required">Company Name</label>
+                <input placeholder="Enter Company Name" @bind="Model.CompanyName" class="@(IsInvalid(() => Model.CompanyName) ? "invalid" : string.Empty)" />
+            </div>
+            <div class="field">
+                <label class="required">Line Of Business</label>
+                <select @bind="Model.LineOfBusiness" class="@(IsInvalid(() => Model.LineOfBusiness) ? "invalid" : string.Empty)">
+                    <option value="">--Select--</option>
+                    <option>Proprietary</option>
+                    <option>Manufacturing</option>
+                    <option>Trading</option>
+                    <option>Services</option>
+                </select>
+            </div>
+
+            <div class="field full">
+                <label>Line Of Business More Info</label>
+                <input @bind="Model.LineOfBusinessMoreInfo" />
+            </div>
+
+            <div class="field">
+                <label>Nature Of Business</label>
+                <input @bind="Model.NatureOfBusiness" />
+            </div>
+            <div class="field">
+                <label class="required">Identification Type</label>
+                <select @bind="Model.IdentificationType" class="@(IsInvalid(() => Model.IdentificationType) ? "invalid" : string.Empty)">
+                    <option value="">--Select--</option>
+                    <option>Registration Certificate</option>
+                    <option>TIN Certificate</option>
+                    <option>Business License</option>
+                </select>
+            </div>
+
+            <div class="field">
+                <label class="required">Registration No.</label>
+                <input placeholder="Enter Registration Number" @bind="Model.RegistrationNo" class="@(IsInvalid(() => Model.RegistrationNo) ? "invalid" : string.Empty)" />
+            </div>
+            <div class="field">
+                <label>Date Of Registration</label>
+                <input type="date" placeholder="dd/MM/yyyy" @bind="Model.DateOfRegistration" />
+            </div>
+
+            <div class="field">
+                <label class="required">Registered At</label>
+                <input placeholder="Enter Place of Registration" @bind="Model.RegisteredAt" class="@(IsInvalid(() => Model.RegisteredAt) ? "invalid" : string.Empty)" />
+            </div>
+            <div class="field">
+                <label class="required">Registered Office</label>
+                <input placeholder="Enter Registered Office Address" @bind="Model.RegisteredOffice" class="@(IsInvalid(() => Model.RegisteredOffice) ? "invalid" : string.Empty)" />
+            </div>
+
+            <div class="field">
+                <label class="required">Business Started Year</label>
+                <input placeholder="e.g. 2005" @bind="Model.BusinessStartedYear" class="@(IsInvalid(() => Model.BusinessStartedYear) ? "invalid" : string.Empty)" />
+            </div>
+            <div class="field">
+                <label class="required">No Of Employees / Members</label>
+                <input placeholder="Enter number" @bind="Model.NumberOfEmployees" class="@(IsInvalid(() => Model.NumberOfEmployees) ? "invalid" : string.Empty)" />
+            </div>
+
+            <div class="field full">
+                <label>Comments</label>
+                <input placeholder="Additional comments" @bind="Model.Comments" />
+            </div>
+
+            <div class="field full">
+                <label>WebSite</label>
+                <input placeholder="https://example.com" @bind="Model.Website" />
+            </div>
+
+            <div class="field">
+                <label>Opened By</label>
+                <div class="search-field">
+                    <input placeholder="Search user" @bind="Model.OpenedBy" class="@(OpenedByInvalid ? "invalid" : string.Empty)" />
+                    <button type="button" class="search-icon-btn" @onclick="OnOpenedBySearch">🔍</button>
+                </div>
+            </div>
+            <div class="field">
+                <label>Opened On</label>
+                <input @bind="Model.OpenedOn" />
+            </div>
+
+            <div class="field">
+                <label class="required">Relationship Manager</label>
+                <select @bind="Model.RelationshipManager" class="@(IsInvalid(() => Model.RelationshipManager) ? "invalid" : string.Empty)">
+                    <option value="">--Select--</option>
+                    <option>Manager 1</option>
+                    <option>Manager 2</option>
+                    <option>Manager 3</option>
+                </select>
+            </div>
+            <div class="field full">
+                <label class="required">TIN Number</label>
+                <input @bind="Model.TinNumber" class="@(IsInvalid(() => Model.TinNumber) ? "invalid" : string.Empty)" />
+            </div>
+        </div>
+    </div>
+            <div class="client-main-right">
+                <div class="nav-buttons">
+                    @if (ShowPrevious)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" StartIcon="@Icons.Material.Filled.ChevronLeft" OnClick="OnPreviousTab" FullWidth="true" Size="Size.Small">
+                            Previous
+                        </MudButton>
+                    }
+                    @if (ShowNext)
+                    {
+                        <MudButton Variant="Variant.Filled" Color="Color.Primary" EndIcon="@Icons.Material.Filled.ChevronRight" OnClick="OnNextTab" FullWidth="true" Size="Size.Small">
+                            Next
+                        </MudButton>
+                    }
+                </div>
+                <div class="action-buttons">
+                    <button type="button" @onclick="OnViewClicked">View</button>
+                    <button type="submit" @onclick="OnAddClicked">Add</button>
+                    <button type="button" disabled>Edit</button>
+                    <button type="button" disabled>Close</button>
+                    <button type="button" disabled>Save</button>
+                    <MudButton Color="Color.Error" Variant="Variant.Text" OnClick="OnCancelClicked" Class="cancel-button">Cancel</MudButton>
+                </div>
+            </div>
+</div>
+    <div class="section behind">
+        <div class="section-header">Behind The Scene</div>
+        <div class="section-body behind-grid">
+            <div class="field">
+                <label class="required @(IsInvalid(() => Model.BehindTheScene.Status) ? "invalid" : string.Empty)">Status</label>
+                <input @bind="Model.BehindTheScene.Status" class="@(IsInvalid(() => Model.BehindTheScene.Status) ? "invalid" : string.Empty)" />
+            </div>
+            <div class="field">
+                <label>Open Date</label>
+                <input @bind="Model.BehindTheScene.OpenDate" />
+            </div>
+            <div class="field">
+                <label>Closed Date</label>
+                <input @bind="Model.BehindTheScene.ClosedDate" />
+            </div>
+            <div class="field">
+                <label>Created By</label>
+                <input @bind="Model.BehindTheScene.CreatedBy" />
+            </div>
+            <div class="field">
+                <label>Created On</label>
+                <input @bind="Model.BehindTheScene.CreatedOn" />
+            </div>
+            <div class="field">
+                <label>Modified By</label>
+                <input @bind="Model.BehindTheScene.ModifiedBy" />
+            </div>
+            <div class="field">
+                <label>Modified On</label>
+                <input @bind="Model.BehindTheScene.ModifiedOn" />
+            </div>
+            <div class="field">
+                <label>Supervised By</label>
+                <input @bind="Model.BehindTheScene.SupervisedBy" />
+            </div>
+            <div class="field">
+                <label>Supervised On</label>
+                <input @bind="Model.BehindTheScene.SupervisedOn" />
+            </div>
+        </div>
+    </div>
+           
+    
+    </div>
+       
+
+
+       
+   
+</EditForm>
+
+@code {
+    [Parameter] public EventCallback OnPreviousTab { get; set; }
+    [Parameter] public EventCallback OnNextTab { get; set; }
+    [Parameter] public bool ShowPrevious { get; set; } = true;
+    [Parameter] public bool ShowNext { get; set; } = true;
+
+    // Backing model and validation context for corporate details
+    private CorporateModel Model = new();
+    private EditContext? _editContext;
+    private bool _submitted;
+    private bool OpenedByInvalid;
+
+    protected override void OnInitialized()
+    {
+        _editContext = new EditContext(Model);
+        _editContext.OnValidationStateChanged += (_, __) => StateHasChanged();
+    }
+
+    // Validate the full form when the user clicks Add
+    private async Task OnAddClicked(MouseEventArgs args)
+    {
+        if (_editContext is null) return;
+        _submitted = true;
+        var valid = _editContext.Validate();
+        if (valid)
+        {
+            Snackbar.Add("Corporate details validated. Records will be saved once backend is implemented.", Severity.Success);
+        }
+    }
+
+    private bool IsInvalid(Expression<Func<object?>> accessor)
+    {
+        if (_editContext is null) return false;
+        var field = FieldIdentifier.Create(accessor);
+        return _editContext.GetValidationMessages(field).Any();
+    }
+
+    private void OnCancelClicked(MouseEventArgs args)
+    {
+        Model = new CorporateModel();
+        _editContext = new EditContext(Model);
+        _editContext.OnValidationStateChanged += (_, __) => StateHasChanged();
+        _submitted = false;
+        StateHasChanged();
+    }
+
+    private void OnOpenedBySearch(MouseEventArgs args)
+    {
+        OpenedByInvalid = string.IsNullOrWhiteSpace(Model.OpenedBy);
+        if (OpenedByInvalid)
+        {
+            return;
+        }
+    }
+
+    private void OnViewClicked()
+    {
+        Snackbar.Add("No corporate records found yet.", Severity.Info);
+    }
+}
