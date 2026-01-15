@@ -1,4 +1,4 @@
-# Craft Silicon – E‑Citizen Client Details UI
+# Craft Silicon – Client Details UI
 
 A Blazor Server UI that emulates a rich desktop client screen for managing corporate client details, built for Craft Silicon with a focus on **modern, glassy UI** and **clean UX** using MudBlazor.
 
@@ -6,7 +6,7 @@ A Blazor Server UI that emulates a rich desktop client screen for managing corpo
 
 ## 1. Overview
 
-This project is a **front‑end–focused** prototype for an E‑Citizen client onboarding / maintenance screen. It models the look and feel of a professional bank back‑office system:
+This project is a **front‑end–focused** prototype for a client onboarding / maintenance screen. It models the look and feel of a professional bank back‑office system:
 
 - Desktop‑style layout with **top app bar** and **left mini navigation drawer**.
 - Multi‑tab form for **Corporate**, **Address**, **Special Offers**, and **Directors**.
