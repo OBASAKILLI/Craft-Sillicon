@@ -145,107 +145,49 @@ Model: `Models/SpecialOffersModel.cs`
 File: `Shared/DirectorsTab.razor`
 Models: `Models/DirectorsModel.cs`, `Models/BehindTheSceneModel.cs`
 
-- `EditForm` bound to the component itself (`Model="@this"`) and manages an in‑memory `List<DirectorsModel>`.
-- Directors table:
-  - Columns: Client Name, Relation, Share (%).
-  - `Add` appends a new editable row with placeholders.
-- Behind‑the‑scenes section (same audit pattern).
-- `Add` snackbar:
-  > Director added to the list. Records will be saved once backend is implemented.
-- `View` snackbar:
-  > No director records found yet.
-- `Cancel` clears the list and resets behind‑the‑scenes metadata.
-
 ---
 
-## 5. Feedback & Interaction Patterns
+## 4. Build & Run
 
-### 5.1 Validation
+### 4.1 Prerequisites
 
-- Uses Blazor `EditForm` + `EditContext` + data annotations.
-- Invalid fields:
-  - Get a red border and tinted background via `.invalid` CSS.
-  - Required labels are styled prominently with a blue color and `*` indicator.
+- .NET 6 SDK.
+- Git (if cloning from GitHub).
 
-### 5.2 Search Buttons
+### 4.2 Clone the Repository
 
-For ID‑related fields in the header and corporate tab (e.g., `Client ID`, `Application ID`, `Base ID`, `Opened By`):
+```bash
+git clone https://github.com/OBASAKILLI/Craft-Sillicon.git
+cd Craft-Sillicon
+```
 
-- A small search icon button (`🔍`) sits next to the text box.
-- Each search handler first checks for empty input and sets an `Invalid` flag before any search logic.
-- Server‑side search is not implemented yet; these are clean entry points for future integration.
-
-### 5.3 Snackbars
-
-The app uses **MudBlazor snackbars** to give lightweight, non‑blocking feedback:
-
-- On successful `Add` in each tab (validation passed): “validated/updated – records will be saved once backend is implemented.”
-- On `View` in each tab: “No … records found yet.”
-
-This keeps the UI responsive and clearly communicates that the current build is **UI‑only**.
-
----
-
-## 6. Styling & UX
-
-All major visual styling is in `wwwroot/css/site.css`:
-
-- **Header**: glassmorphism card with soft shadow, gradient, and two‑column layout.
-- **Tabs**: flat tabs that activate with a white background and orange top border to indicate the current section.
-- **Tab card**: rounded card under the tab strip with subtle gradient and drop shadow, mimicking a floating panel.
-- **Buttons**:
-  - Previous/Next are pill‑shaped with bluish gradient and elevation (floating feel).
-  - Action buttons (View/Add/Edit/Close/Save/Cancel) are grouped vertically on the right.
-  - Cancel uses a red‑accented look to stand out.
-- **App bar & drawer**: light gradient top bar and mini drawer styled around MudBlazor defaults.
-
-The design goal is to feel like a **polished internal desktop system** while running in a browser.
-
----
-
-## 7. Running the Project
-
-### 7.1 Prerequisites
-
-- .NET 6 SDK installed (project targets net6.0).
-- Node.js is **not** required; this is server‑side Blazor.
-
-### 7.2 From Visual Studio
+### 4.3 Run with Visual Studio
 
 1. Open `Craf_Sillicon.sln`.
-2. Ensure `Craf_Sillicon` is set as the startup project.
-3. Press **F5** (Debug) or **Ctrl+F5** (Run without debugging).
-4. Your default browser will open to the root URL (typically `https://localhost:xxxx/`).
+2. Set `Craf_Sillicon` as the startup project (if not already).
+3. Press **F5** (debug) or **Ctrl+F5** (run without debugging).
+4. Visual Studio will launch your browser at the app URL (e.g. `https://localhost:xxxx/`).
 
-### 7.3 From CLI
+### 4.4 Run with .NET CLI
 
 ```bash
 cd Craf_Sillicon
- dotnet run
+dotnet run
 ```
 
 Then browse to the URL printed in the console.
 
-> If you see `Cannot send data if the connection is not in the 'Connected' State` in the browser console, it usually means the server restarted or stopped. Refresh the browser after each rebuild or restart.
+> If you rebuild or restart the server while the page is open and see `Cannot send data if the connection is not in the 'Connected' State` in the browser console, just refresh the page to re‑establish the Blazor Server connection.
 
 ---
 
-## 8. Extending the Project
+## 5. Configuration & Environment
 
-This UI is designed so that backend work can be added **incrementally**:
+- `appsettings.json` / `appsettings.Development.json` – standard ASP.NET Core configuration files (currently mostly defaults).
+- `Properties/launchSettings.json` – IIS Express/Kestrel profiles and base URLs for local development.
 
-### 8.1 Hooking Up Real Persistence
+No external services (databases, queues, third‑party APIs) are configured in this project by default.
 
-1. Introduce application services (e.g., `ICorporateService`, `IAddressService`, etc.).
-2. In each tab component, inject the appropriate service.
-3. In the `OnAddClicked` (and future Save/Edit) methods:
-   - Replace snackbar‑only behavior with actual calls to your service layer.
-   - Show snackbars for success/failure as user feedback.
-
-Example (Corporate):
-
-```csharp
-if (valid)
 {
     await _corporateService.SaveAsync(Model);
     Snackbar.Add("Corporate details saved successfully.", Severity.Success);
